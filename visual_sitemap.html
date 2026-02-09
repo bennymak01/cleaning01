@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visual Sitemap - Website Structure</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 2rem;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2.5rem;
+        }
+
+        .sitemap-section {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .sitemap-title {
+            font-size: 2rem;
+            color: #667eea;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .legend {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .legend-box {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+
+        .home-color { background: #ff6b6b; }
+        .main-color { background: #4ecdc4; }
+        .sub-color { background: #ffe66d; }
+        .money-color { background: #95e1d3; }
+
+        /* Sitemap 1: Simple 5-page */
+        .sitemap-simple {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .page-box {
+            background: #4ecdc4;
+            color: white;
+            padding: 1.5rem 2.5rem;
+            border-radius: 15px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            position: relative;
+            transition: transform 0.3s;
+        }
+
+        .page-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .home-page {
+            background: #ff6b6b;
+            font-size: 1.3rem;
+        }
+
+        .main-pages {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .connection-line {
+            width: 3px;
+            height: 40px;
+            background: #667eea;
+            margin: 0 auto;
+        }
+
+        .connection-lines-horizontal {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .h-line {
+            height: 3px;
+            background: #667eea;
+            flex: 1;
+            max-width: 150px;
+        }
+
+        .v-line-short {
+            width: 3px;
+            height: 30px;
+            background: #667eea;
+        }
+
+        /* Sitemap 2: pSEO Structure */
+        .sitemap-pseo {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .level {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .level-title {
+            color: #667eea;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+
+        .level-boxes {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .area-box {
+            background: #ffe66d;
+            color: #333;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            position: relative;
+            transition: transform 0.3s;
+        }
+
+        .area-box:hover {
+            transform: translateY(-3px);
+        }
+
+        .district-box {
+            background: #95e1d3;
+            color: #333;
+            padding: 1.2rem 2rem;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+
+        .money-page {
+            background: #95e1d3;
+            border: 3px solid #2d9d8e;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .info-box {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+            margin-top: 2rem;
+        }
+
+        .info-box h3 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-box ul {
+            list-style: none;
+            padding-left: 1rem;
+        }
+
+        .info-box li {
+            margin: 0.5rem 0;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .info-box li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+        }
+
+        @media (max-width: 768px) {
+            .main-pages {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .level-boxes {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Visual Sitemap - Website Structure</h1>
+
+        <!-- Sitemap 1: Simple 5-Page Website -->
+        <div class="sitemap-section">
+            <h2 class="sitemap-title">Sitemap #1: Vibe Studio (5-Page Website)</h2>
+            
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-box home-color"></div>
+                    <span>Home Page</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-box main-color"></div>
+                    <span>Main Pages</span>
+                </div>
+            </div>
+
+            <div class="sitemap-simple">
+                <!-- Home -->
+                <div class="page-box home-page">🏠 index.html<br><small>Home Page</small></div>
+                
+                <div class="connection-line"></div>
+                
+                <!-- Navigation Links -->
+                <div style="text-align: center; color: #667eea; font-weight: bold; margin: 1rem 0;">
+                    ↕️ Navigation Menu (on all pages) ↕️
+                </div>
+                
+                <div class="connection-line"></div>
+                
+                <!-- Main Pages -->
+                <div class="main-pages">
+                    <div class="page-box">📖 about.html<br><small>About Page</small></div>
+                    <div class="page-box">⚙️ services.html<br><small>Services</small></div>
+                    <div class="page-box">🎨 portfolio.html<br><small>Portfolio</small></div>
+                    <div class="page-box">📞 contact.html<br><small>Contact</small></div>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h3>Internal Linking Structure:</h3>
+                <ul>
+                    <li><strong>All pages</strong> have navigation menu linking to all other pages</li>
+                    <li><strong>index.html</strong> → Button to services.html ("Explore Our Services")</li>
+                    <li><strong>portfolio.html</strong> → Button to contact.html ("Get In Touch")</li>
+                    <li><strong>Footer</strong> on all pages with copyright and links</li>
+                    <li><strong>Total: 5 pages, fully interconnected</strong></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Sitemap 2: Hong Kong Cleaning pSEO -->
+        <div class="sitemap-section">
+            <h2 class="sitemap-title">Sitemap #2: 清潔專家 CleanPro (pSEO Structure)</h2>
+            
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-box home-color"></div>
+                    <span>Hero/Main Page</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-box main-color"></div>
+                    <span>District Pages</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-box sub-color"></div>
+                    <span>Area Pages (20+)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-box money-color"></div>
+                    <span>Money Pages</span>
+                </div>
+            </div>
+
+            <div class="sitemap-pseo">
+                <!-- Level 1: Home -->
+                <div class="level">
+                    <div class="page-box home-page">🏠 index.html<br><small>首頁 (Home)</small></div>
+                </div>
+
+                <div class="connection-line"></div>
+
+                <!-- Level 2: Main Service Pages -->
+                <div class="level">
+                    <div class="level-title">Level 2: Main Pages</div>
+                    <div class="level-boxes">
+                        <div class="page-box main-color">📋 services.html<br><small>服務項目</small></div>
+                        <div class="page-box money-color money-page">💰 pricing.html<br><small>收費標準 (Money)</small></div>
+                        <div class="page-box main-color">🗺️ areas.html<br><small>服務地區</small></div>
+                        <div class="page-box money-color money-page">📞 contact.html<br><small>聯絡我們 (Money)</small></div>
+                    </div>
+                </div>
+
+                <div class="connection-line"></div>
+
+                <!-- Level 3: District Pages -->
+                <div class="level">
+                    <div class="level-title">Level 3: District Hub Pages (6 examples)</div>
+                    <div class="level-boxes">
+                        <div class="district-box">中西區</div>
+                        <div class="district-box">油尖旺區</div>
+                        <div class="district-box">觀塘區</div>
+                        <div class="district-box">沙田區</div>
+                        <div class="district-box">元朗區</div>
+                        <div class="district-box">東區</div>
+                    </div>
+                </div>
+
+                <div class="connection-line"></div>
+
+                <!-- Level 4: Area Pages -->
+                <div class="level">
+                    <div class="level-title">Level 4: Area Pages (20 pSEO Pages) - Money Pages 💰</div>
+                    <div class="grid-container">
+                        <div class="area-box money-page">中環清潔</div>
+                        <div class="area-box money-page">銅鑼灣清潔</div>
+                        <div class="area-box money-page">尖沙咀清潔</div>
+                        <div class="area-box money-page">旺角清潔</div>
+                        <div class="area-box money-page">太古清潔</div>
+                        <div class="area-box money-page">沙田清潔</div>
+                        <div class="area-box money-page">將軍澳清潔</div>
+                        <div class="area-box money-page">荃灣清潔</div>
+                        <div class="area-box money-page">屯門清潔</div>
+                        <div class="area-box money-page">觀塘清潔</div>
+                        <div class="area-box money-page">九龍灣清潔</div>
+                        <div class="area-box money-page">紅磡清潔</div>
+                        <div class="area-box money-page">黃大仙清潔</div>
+                        <div class="area-box money-page">元朗清潔</div>
+                        <div class="area-box money-page">天水圍清潔</div>
+                        <div class="area-box money-page">北角清潔</div>
+                        <div class="area-box money-page">青衣清潔</div>
+                        <div class="area-box money-page">葵涌清潔</div>
+                        <div class="area-box money-page">馬鞍山清潔</div>
+                        <div class="area-box money-page">上水清潔</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h3>pSEO Internal Linking Strategy:</h3>
+                <ul>
+                    <li><strong>Breadcrumbs:</strong> Home → District → Area (e.g., 首頁 → 中西區 → 中環)</li>
+                    <li><strong>Nearby Areas:</strong> Each area page links to 3 nearby areas (中環 → 上環, 金鐘, 西營盤)</li>
+                    <li><strong>Footer Links:</strong> All pages link back to main service areas</li>
+                    <li><strong>District Hub Pages:</strong> Link to all areas within that district</li>
+                    <li><strong>Navigation Menu:</strong> Present on all pages</li>
+                    <li><strong>Service Cards:</strong> Link to booking/contact (money pages)</li>
+                    <li><strong>Total Structure: 1 Home + 4 Main + 6 Districts + 20 Areas = 31+ pages</strong></li>
+                </ul>
+            </div>
+
+            <div class="info-box" style="border-left-color: #e74c3c;">
+                <h3>🎯 Page Type Explanation:</h3>
+                <ul>
+                    <li><strong>Hero Page:</strong> Main landing page (index.html) - introduces all services</li>
+                    <li><strong>Money Page:</strong> Pages designed to convert (pricing.html, contact.html, all 20 area pages)</li>
+                    <li><strong>Super Page:</strong> Would be a comprehensive guide (e.g., "2024香港清潔服務完整指南")</li>
+                    <li><strong>Area Pages:</strong> Programmatic SEO pages targeting "location + service" keywords</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="sitemap-section" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white;">
+            <h2 style="color: white; text-align: center; margin-bottom: 1.5rem;">📈 SEO Benefits of This Structure</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                <div style="background: rgba(255,255,255,0.2); padding: 1.5rem; border-radius: 10px;">
+                    <h3 style="margin-bottom: 0.5rem;">✅ Simple 5-Page Site</h3>
+                    <p>Clean structure, easy navigation, good for small business or portfolio</p>
+                </div>
+                <div style="background: rgba(255,255,255,0.2); padding: 1.5rem; border-radius: 10px;">
+                    <h3 style="margin-bottom: 0.5rem;">✅ pSEO Site</h3>
+                    <p>Scales to 20-100+ pages automatically, targets multiple location keywords, powerful internal linking</p>
+                </div>
+                <div style="background: rgba(255,255,255,0.2); padding: 1.5rem; border-radius: 10px;">
+                    <h3 style="margin-bottom: 0.5rem;">✅ Internal Linking</h3>
+                    <p>Every page is 2-3 clicks from any other page, Google can crawl entire site easily</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
